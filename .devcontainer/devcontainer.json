@@ -1,0 +1,69 @@
+{
+  "name": "Java 21 (Spring Boot) Setup",
+  "image": "mcr.microsoft.com/devcontainers/java:21-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "none",
+      "installMaven": "true",
+      "installGradle": "true"
+    },
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind",
+  "workspaceFolder": "${localWorkspaceFolder}",
+  "runArgs": [
+    "--tmpfs",
+    "/tmp:rw,exec,mode=1777"
+  ],
+  "forwardPorts": [
+    8080
+  ],
+  "portsAttributes": {
+    "8080": {
+      "label": "Spring Boot",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-boot-dev-pack",
+        "vscjava.vscode-gradle",
+        "redhat.vscode-xml",
+        "redhat.vscode-yaml",
+        "EditorConfig.EditorConfig",
+        "anthropic.claude-code"
+      ],
+      "settings": {
+        "java.configuration.updateBuildConfiguration": "automatic",
+        "java.compile.nullAnalysis.mode": "automatic",
+        "java.jdt.ls.java.home": "/usr/lib/jvm/msopenjdk-current",
+        "spring-boot.ls.java.home": "/usr/lib/jvm/msopenjdk-current",
+        "java.import.gradle.java.home": "/usr/lib/jvm/msopenjdk-current",
+        "java.configuration.runtimes": [
+          {
+            "name": "JavaSE-21",
+            "path": "/usr/lib/jvm/msopenjdk-current",
+            "default": true
+          }
+        ],
+        "maven.terminal.customEnv": [
+          {
+            "environmentVariable": "JAVA_HOME",
+            "value": "/usr/lib/jvm/msopenjdk-current"
+          }
+        ],
+        "java.debug.settings.onBuildFailureProceed": true
+      }
+    }
+  },
+  "mounts": [
+    "source=devcontainer-m2-cache,target=/home/vscode/.m2,type=volume",
+    "source=devcontainer-gradle-cache,target=/home/vscode/.gradle,type=volume",
+    "source=${localEnv:HOME}/.claude,target=/home/vscode/.claude,type=bind",
+    "source=${localEnv:HOME}/.claude.json,target=/home/vscode/.claude.json,type=bind"
+  ],
+  "postStartCommand": "sudo chown vscode:vscode /home/vscode/.m2 /home/vscode/.gradle",
+  "remoteUser": "vscode"
+}
