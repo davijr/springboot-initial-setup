@@ -9,17 +9,19 @@ import org.springframework.test.web.servlet.client.RestTestClient;
 
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 @AutoConfigureRestTestClient
-class HelloControllerTest {
+class PersonControllerTest {
 
 	@Autowired
 	RestTestClient client;
 
 	@Test
-	void shouldReturnGreeting() {
-		client.get().uri("/")
+	void shouldReturnPerson() {
+		client.get().uri("/api/person/1")
 			.exchange()
 			.expectStatus().isOk()
-			.expectBody(String.class).isEqualTo("Olá do Spring Boot!");
+			.expectBody()
+			.jsonPath("$.name").isEqualTo("John Doe")
+			.jsonPath("$.email").isEqualTo("john.doe@example.com");
 	}
 
 }
