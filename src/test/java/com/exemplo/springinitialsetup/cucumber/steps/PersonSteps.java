@@ -3,15 +3,14 @@ package com.exemplo.springinitialsetup.cucumber.steps;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.net.URI;
-import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.client.EntityExchangeResult;
+import org.springframework.test.json.JsonAssert;
+import org.springframework.test.json.JsonCompareMode;
 import org.springframework.test.web.servlet.client.RestTestClient;
-
-import com.exemplo.springinitialsetup.web.data.PersonRequest;
 
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -26,19 +25,20 @@ public class PersonSteps {
     @Autowired
     private RestTestClient client;
 
-    private PersonRequest person;
+    private String requestBody;
     private EntityExchangeResult<String> response;
 
-    @Given("the data of a new person:")
-    public void theDataOfANewPerson(Map<String, String> data) {
-        person = new PersonRequest(data.get("name"), data.get("email"));
+    @Given("the following person payload:")
+    public void theFollowingPersonPayload(String json) {
+        requestBody = json;
     }
 
     @When("I save the person")
     public void iSaveThePerson() {
         response = client.post().uri("/api/person")
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(person)
+                .accept(MediaType.APPLICATION_JSON)
+                .body(requestBody)
                 .exchange()
                 .expectBody(String.class)
                 .returnResult();
@@ -47,6 +47,16 @@ public class PersonSteps {
     @Then("the response status should be {int}")
     public void theResponseStatusShouldBe(int status) {
         assertThat(response.getStatus()).isEqualTo(HttpStatus.valueOf(status));
+    }
+
+    /**
+     * Compares the response body with the expected JSON in LENIENT mode:
+     * field order does not matter and extra fields in the response are ignored.
+     */
+    @Then("the response body should match:")
+    public void theResponseBodyShouldMatch(String expectedJson) throws Exception {
+        JsonAssert.comparator(JsonCompareMode.LENIENT)
+                .assertIsMatch(expectedJson, response.getResponseBody());
     }
 
     @Then("the saved person should be found at the returned location")
@@ -59,7 +69,6 @@ public class PersonSteps {
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody()
-                .jsonPath("$.name").isEqualTo(person.name())
-                .jsonPath("$.email").isEqualTo(person.email());
+                .json(requestBody, JsonCompareMode.LENIENT);
     }
 }
