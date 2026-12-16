@@ -1,9 +1,9 @@
-package com.exemplo.springinitialsetup.domain.repository;
+package com.exemplo.springinitialsetup.core.repository;
 
 import java.util.List;
 import java.util.Optional;
 
-import com.exemplo.springinitialsetup.domain.model.Person;
+import com.exemplo.springinitialsetup.core.model.Person;
 
 public interface PersonRepository {
 

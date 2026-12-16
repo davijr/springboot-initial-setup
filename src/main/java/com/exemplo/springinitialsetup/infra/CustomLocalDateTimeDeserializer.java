@@ -1,4 +1,4 @@
-package com.exemplo.springinitialsetup.config;
+package com.exemplo.springinitialsetup.infra;
 
 import tools.jackson.databind.ext.javatime.deser.LocalDateTimeDeserializer;
 

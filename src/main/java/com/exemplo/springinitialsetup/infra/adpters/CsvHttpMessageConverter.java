@@ -1,4 +1,4 @@
-package com.exemplo.springinitialsetup.config;
+package com.exemplo.springinitialsetup.infra.adpters;
 
 import java.io.IOException;
 import java.util.Collection;
@@ -13,11 +13,6 @@ import org.springframework.stereotype.Component;
 import tools.jackson.dataformat.csv.CsvMapper;
 import tools.jackson.dataformat.csv.CsvSchema;
 
-/**
- * Serializa respostas em CSV (text/csv) quando o cliente envia "Accept: text/csv".
- * Suporta um único objeto ou uma coleção de objetos do mesmo tipo.
- * Somente escrita: não lê CSV no corpo das requisições.
- */
 @Component
 public class CsvHttpMessageConverter extends AbstractHttpMessageConverter<Object> {
 

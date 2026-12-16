@@ -1,4 +1,4 @@
-package com.exemplo.springinitialsetup.domain.model;
+package com.exemplo.springinitialsetup.core.model;
 
 public class Person {
 

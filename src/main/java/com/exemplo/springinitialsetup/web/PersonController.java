@@ -13,9 +13,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.UriComponentsBuilder;
 
-import com.exemplo.springinitialsetup.config.CsvHttpMessageConverter;
-import com.exemplo.springinitialsetup.domain.service.PersonService;
-import com.exemplo.springinitialsetup.domain.model.Person;
+import com.exemplo.springinitialsetup.core.model.Person;
+import com.exemplo.springinitialsetup.core.service.PersonService;
+import com.exemplo.springinitialsetup.infra.adpters.CsvHttpMessageConverter;
 import com.exemplo.springinitialsetup.web.data.PersonRequest;
 import com.exemplo.springinitialsetup.web.data.PersonResponse;
 

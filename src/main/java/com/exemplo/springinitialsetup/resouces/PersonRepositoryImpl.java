@@ -8,8 +8,8 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import org.springframework.stereotype.Repository;
 
-import com.exemplo.springinitialsetup.domain.model.Person;
-import com.exemplo.springinitialsetup.domain.repository.PersonRepository;
+import com.exemplo.springinitialsetup.core.model.Person;
+import com.exemplo.springinitialsetup.core.repository.PersonRepository;
 
 @Repository
 public class PersonRepositoryImpl implements PersonRepository {

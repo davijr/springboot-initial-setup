@@ -1,4 +1,4 @@
-package com.exemplo.springinitialsetup.config;
+package com.exemplo.springinitialsetup.infra;
 
 import java.time.format.DateTimeFormatter;
 

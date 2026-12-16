@@ -1,6 +1,6 @@
 package com.exemplo.springinitialsetup.web.data;
 
-import com.exemplo.springinitialsetup.domain.model.Person;
+import com.exemplo.springinitialsetup.core.model.Person;
 
 public record PersonResponse(String name, String email, int counter) {
 

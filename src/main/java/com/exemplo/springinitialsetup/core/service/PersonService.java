@@ -1,13 +1,13 @@
-package com.exemplo.springinitialsetup.domain.service;
+package com.exemplo.springinitialsetup.core.service;
 
 import java.util.List;
 import java.util.Locale;
 
 import org.springframework.stereotype.Service;
 
-import com.exemplo.springinitialsetup.domain.model.Person;
-import com.exemplo.springinitialsetup.domain.model.PersonFilter;
-import com.exemplo.springinitialsetup.domain.repository.PersonRepository;
+import com.exemplo.springinitialsetup.core.model.Person;
+import com.exemplo.springinitialsetup.core.model.PersonFilter;
+import com.exemplo.springinitialsetup.core.repository.PersonRepository;
 
 @Service
 public class PersonService {

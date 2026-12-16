@@ -1,4 +1,4 @@
-package com.exemplo.springinitialsetup.domain.model;
+package com.exemplo.springinitialsetup.core.model;
 
 /**
  * Critérios de busca de pessoas. Campos nulos ou em branco são ignorados.
