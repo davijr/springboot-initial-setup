@@ -33,6 +33,7 @@
         "redhat.vscode-xml",
         "redhat.vscode-yaml",
         "EditorConfig.EditorConfig",
+        "CucumberOpen.cucumber-official",
         "anthropic.claude-code"
       ],
       "settings": {

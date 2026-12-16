@@ -1,14 +1,22 @@
 package com.exemplo.springinitialsetup.web;
 
+import java.net.URI;
 import java.time.LocalDateTime;
 
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.util.UriComponentsBuilder;
 
+import com.exemplo.springinitialsetup.config.CsvHttpMessageConverter;
 import com.exemplo.springinitialsetup.domain.service.PersonService;
+import com.exemplo.springinitialsetup.domain.model.Person;
+import com.exemplo.springinitialsetup.web.data.PersonRequest;
 import com.exemplo.springinitialsetup.web.data.PersonResponse;
 
 @RestController
@@ -23,10 +31,23 @@ public class PersonController {
 
     @GetMapping(
         path = "/person/{id}",
-        produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE }
+        produces = {
+            MediaType.APPLICATION_JSON_VALUE,
+            MediaType.APPLICATION_XML_VALUE,
+            CsvHttpMessageConverter.TEXT_CSV_VALUE
+        }
     )
     public PersonResponse getPerson(@PathVariable Long id) {
         return PersonResponse.from(service.findById(id));
+    }
+
+    @PostMapping(path = "/person", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<PersonResponse> createPerson(@RequestBody PersonRequest request,
+                                                       UriComponentsBuilder uriBuilder) {
+        Person person = request.toPerson();
+        Long id = service.create(person);
+        URI location = uriBuilder.path("/api/person/{id}").buildAndExpand(id).toUri();
+        return ResponseEntity.created(location).body(PersonResponse.from(person));
     }
 
     @GetMapping()

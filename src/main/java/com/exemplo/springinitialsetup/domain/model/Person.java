@@ -4,10 +4,12 @@ public class Person {
 
     private String name;
     private String email;
+    private int counter = 0;
 
-    public Person(String name, String email) {
+    public Person(String name, String email, int counter) {
         this.name = name;
         this.email = email;
+        this.counter = counter;
     }
 
     public String getEmail() {
@@ -16,5 +18,9 @@ public class Person {
 
     public String getName() {
         return name;
+    }
+    
+    public int getCounter() {
+        return counter;
     }
 }

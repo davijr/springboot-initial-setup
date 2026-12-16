@@ -79,6 +79,38 @@ mvn test
 
 Também dá para rodar os testes pela aba **Testing** (ícone de frasco) do VS Code.
 
+### Testes de integração com Cucumber
+
+Os cenários ficam em `src/test/resources/features/**/*.feature`. Eles rodam contra a aplicação inteira, que sobe numa porta aleatória.
+
+| Arquivo | Papel |
+|---|---|
+| `features/person/save_person.feature` | cenários em Gherkin |
+| `cucumber/CucumberTest.java` | runner (`@Suite`): é ele que o Maven e o VS Code executam |
+| `cucumber/CucumberSpringConfiguration.java` | sobe o Spring Boot para os cenários (profile `cucumber`) |
+| `cucumber/steps/*Steps.java` | implementação dos passos |
+| `src/test/resources/junit-platform.properties` | plugins e relatórios do Cucumber |
+
+Pelo terminal:
+
+```bash
+mvn test -Dtest=CucumberTest -Dsurefire.failIfNoSpecifiedTests=false                      # todos os cenários
+mvn test -Dtest=CucumberTest -Dsurefire.failIfNoSpecifiedTests=false \
+    -Dcucumber.features=src/test/resources/features/person/save_person.feature:7       # só o cenário da linha 7
+mvn test -Dtest=CucumberTest -Dsurefire.failIfNoSpecifiedTests=false -Dcucumber.filter.tags="@person"
+```
+
+O relatório HTML fica em `target/cucumber-reports/cucumber.html`.
+
+No VS Code:
+
+- A extensão **Cucumber** (`CucumberOpen.cucumber-official`) dá autocomplete dos passos, `F12` para ir do passo até o método Java e sublinha os passos que ainda não têm implementação.
+- **Terminal > Run Task** (`Ctrl+Shift+P` > *Tasks: Run Task*) tem as tarefas *Cucumber: todos os cenários*, *feature atual*, *cenário na linha do cursor* e *por tag*. Com um `.feature` aberto, `Ctrl+Shift+P` > *Tasks: Run Test Task* roda a feature atual.
+- **Debug:** coloque breakpoints nos steps, abra o `.feature` e rode **"Cucumber - Debug feature atual"** na aba Run and Debug (`F5`).
+- A classe `CucumberTest` também aparece na aba **Testing**.
+
+Para criar um passo novo, escreva a frase no `.feature` e rode. O Cucumber falha mostrando o esqueleto do método, pronto para colar na classe de steps.
+
 ## Build
 
 ```bash
@@ -116,3 +148,7 @@ src/main/resources/ application.yml
 src/test/java/      testes
 pom.xml             dependências e build (Maven)
 ```
+
+
+
+

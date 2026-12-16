@@ -20,4 +20,6 @@ public class JacksonConfig {
                     .addSerializer(LocalDateTime.class, new CustomLocalDateTimeSerializer())
                     .addDeserializer(LocalDateTime.class, new CustomLocalDateTimeDeserializer()));
     }
+
+    
 }

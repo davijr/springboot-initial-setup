@@ -1,21 +1,51 @@
 package com.exemplo.springinitialsetup.domain.service;
 
+import java.util.List;
+import java.util.Locale;
+
 import org.springframework.stereotype.Service;
 
 import com.exemplo.springinitialsetup.domain.model.Person;
+import com.exemplo.springinitialsetup.domain.model.PersonFilter;
 import com.exemplo.springinitialsetup.domain.repository.PersonRepository;
 
 @Service
 public class PersonService {
 
     private final PersonRepository repository;
+    private int counter = 0;
 
     public PersonService(PersonRepository repository) {
         this.repository = repository;
     }
 
     public Person findById(Long id) {
-        return repository.findPersonById(id)
+        counter++;
+
+        Person person = repository.findPersonById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Person not found: " + id));
+
+        person = new Person(person.getName(), person.getEmail(), counter);
+
+        return person;
+    }
+
+    public Long create(Person person) {
+        return repository.save(person);
+    }
+
+    public List<Person> search(PersonFilter filter) {
+        return repository.findAll().stream()
+                .filter(p -> matches(p.getName(), filter.name()))
+                .filter(p -> matches(p.getEmail(), filter.email()))
+                .sorted((a, b) -> a.getName().compareTo(b.getName()))
+                .toList();
+    }
+
+    private static boolean matches(String value, String criterion) {
+        if (criterion == null || criterion.isBlank()) {
+            return true;
+        }
+        return value.toLowerCase(Locale.ROOT).contains(criterion.toLowerCase(Locale.ROOT));
     }
 }

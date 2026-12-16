@@ -1,0 +1,14 @@
+{
+  // Extensão oficial do Cucumber: autocomplete, "Go to Definition" e aviso de step sem implementação
+  "cucumber.features": [
+    "src/test/resources/features/**/*.feature"
+  ],
+  "cucumber.glue": [
+    "src/test/java/**/*.java"
+  ],
+  "[cucumber]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.formatOnSave": true
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Cucumber: todos os cenários",
+      "type": "shell",
+      "command": "mvn",
+      "args": ["test", "-Dtest=CucumberTest", "-Dsurefire.failIfNoSpecifiedTests=false"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Cucumber: feature atual",
+      "type": "shell",
+      "command": "mvn",
+      "args": [
+        "test", "-Dtest=CucumberTest", "-Dsurefire.failIfNoSpecifiedTests=false",
+        "-Dcucumber.features=${relativeFile}"
+      ],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Cucumber: cenário na linha do cursor",
+      "type": "shell",
+      "command": "mvn",
+      "args": [
+        "test", "-Dtest=CucumberTest", "-Dsurefire.failIfNoSpecifiedTests=false",
+        "-Dcucumber.features=${relativeFile}:${lineNumber}"
+      ],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Cucumber: por tag",
+      "type": "shell",
+      "command": "mvn",
+      "args": [
+        "test", "-Dtest=CucumberTest", "-Dsurefire.failIfNoSpecifiedTests=false",
+        "-Dcucumber.filter.tags=${input:cucumberTags}"
+      ],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Cucumber: debug feature atual (aguarda na porta 5005)",
+      "type": "shell",
+      "command": "mvn",
+      "args": [
+        "test", "-Dtest=CucumberTest", "-Dsurefire.failIfNoSpecifiedTests=false",
+        "-Dcucumber.features=${relativeFile}",
+        "-Dmaven.surefire.debug"
+      ],
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "cucumber-debug",
+        "pattern": { "regexp": "^__nunca__$" },
+        "background": {
+          "activeBegins": true,
+          "beginsPattern": "^.*Scanning for projects.*$",
+          "endsPattern": "^.*Listening for transport dt_socket at address: 5005.*$"
+        }
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "cucumberTags",
+      "type": "promptString",
+      "description": "Expressão de tags do Cucumber",
+      "default": "@person"
+    }
+  ]
+}
