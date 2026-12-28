@@ -15,8 +15,8 @@ import com.exemplo.springinitialsetup.core.repository.PersonRepository;
 public class PersonRepositoryImpl implements PersonRepository {
 
     private final Map<Long, Person> db = new ConcurrentHashMap<>(Map.of(
-            1L, new Person("John Doe", "john.doe@example.com", 0),
-            2L, new Person("Maria Silva", "maria.silva@example.com", 0)));
+            1L, new Person("John Doe", "john.doe@example.com", 0, List.of()),
+            2L, new Person("Maria Silva", "maria.silva@example.com", 0, List.of())));
 
     private final AtomicLong sequence = new AtomicLong(db.size());
 

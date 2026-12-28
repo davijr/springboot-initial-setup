@@ -25,7 +25,7 @@ public class PersonService {
         Person person = repository.findPersonById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Person not found: " + id));
 
-        person = new Person(person.getName(), person.getEmail(), counter);
+        person = new Person(person.getName(), person.getEmail(), counter, person.getPhones());
 
         return person;
     }
