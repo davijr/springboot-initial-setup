@@ -9,14 +9,20 @@ import com.exemplo.springinitialsetup.core.model.Person;
 import com.exemplo.springinitialsetup.core.model.PersonFilter;
 import com.exemplo.springinitialsetup.core.repository.PersonRepository;
 
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
+
 @Service
 public class PersonService {
 
     private final PersonRepository repository;
     private int counter = 0;
 
-    public PersonService(PersonRepository repository) {
+    private final Counter personsCreated;
+
+    public PersonService(PersonRepository repository, MeterRegistry meterRegistry) {
         this.repository = repository;
+        this.personsCreated = meterRegistry.counter("persons.created");
     }
 
     public Person findById(Long id) {
@@ -31,7 +37,9 @@ public class PersonService {
     }
 
     public Long create(Person person) {
-        return repository.save(person);
+        Long newId = repository.save(person);
+        personsCreated.increment();
+        return newId;
     }
 
     public List<Person> search(PersonFilter filter) {

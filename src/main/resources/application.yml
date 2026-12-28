@@ -13,3 +13,15 @@ spring:
     init:
       mode: always
       data-locations: classpath:seed/seed-test.sql,classpath:seed/seed-dev.sql
+management:
+  endpoint:
+    health:
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+logging:
+  structured:
+    format:
+      console: ecs
