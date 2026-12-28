@@ -6,13 +6,13 @@ Acompanhamento das quests propostas pelo Alexandre. **Última atualização:** 2
 |---|---|:---:|:---:|
 | [1. Testes](#quest-1-testes) | 🔎 Em revisão | 5 de 5 | [#2](https://github.com/megalexandre/springboot-initial-setup/pull/2) |
 | [2. Banco de dados](#quest-2-banco-de-dados) | 🔎 Em revisão | 5 de 5 | [#2](https://github.com/megalexandre/springboot-initial-setup/pull/2) |
-| [3. Observabilidade](#quest-3-observabilidade) | ⬜ Não iniciada | 0 de 4 | - |
+| [3. Observabilidade](#quest-3-observabilidade) | 🔎 Em revisão | 4 de 4 | [#2](https://github.com/megalexandre/springboot-initial-setup/pull/2) |
 | [4. Teste de carga](#quest-4-teste-de-carga) | 💡 Proposta | 0 de 4 | - |
 
 **Legenda:** 💡 Proposta · ⬜ Não iniciada · 🚧 Em andamento · 🔎 Em revisão · ✅ Concluída
 
 > [!IMPORTANT]
-> **Próximos passos com o Alexandre:** revisar o [PR #2](https://github.com/megalexandre/springboot-initial-setup/pull/2) e confirmar o escopo da quest 3 e avaliar a proposta da quest 4.
+> **Próximos passos com o Alexandre:** revisar o [PR #2](https://github.com/megalexandre/springboot-initial-setup/pull/2), confirmar o escopo da quest 3 e avaliar a proposta da quest 4.
 
 ---
 
@@ -72,10 +72,10 @@ mvn test
 
 **Fundamentos (esta quest)**
 
-- [ ] **Saúde:** Spring Boot Actuator com `/actuator/health`, incluindo a situação do banco
-- [ ] **Métricas:** `/actuator/metrics` com as métricas padrão do Micrometer (requisições, memória e conexões com o banco)
-- [ ] **Métrica própria:** contador de pessoas cadastradas
-- [ ] **Logs estruturados:** saída em JSON com o suporte nativo do Spring Boot
+- [x] **Saúde:** Spring Boot Actuator com `/actuator/health`, incluindo a situação do banco
+- [x] **Métricas:** `/actuator/metrics` com as métricas padrão do Micrometer (requisições, memória e conexões com o banco)
+- [x] **Métrica própria:** contador de pessoas cadastradas
+- [x] **Logs estruturados:** saída em JSON com o suporte nativo do Spring Boot
 
 **Depois dos fundamentos (fora desta quest)**
 
