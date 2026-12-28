@@ -1,3 +1,15 @@
 spring:
   application:
     name: spring-initial-setup
+  datasource:
+    url: jdbc:postgresql://localhost:5432/springdb
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: create
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:seed/seed-test.sql,classpath:seed/seed-dev.sql
