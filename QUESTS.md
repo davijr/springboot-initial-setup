@@ -6,12 +6,12 @@ Acompanhamento das quests propostas pelo Alexandre. **Última atualização:** 2
 |---|---|:---:|:---:|
 | [1. Testes](#quest-1-testes) | 🔎 Em revisão | 5 de 5 | [#2](https://github.com/megalexandre/springboot-initial-setup/pull/2) |
 | [2. Banco de dados](#quest-2-banco-de-dados) | 🔎 Em revisão | 5 de 5 | [#2](https://github.com/megalexandre/springboot-initial-setup/pull/2) |
-| [3. Observabilidade](#quest-3-observabilidade) | ⬜ Não iniciada | a definir | - |
+| [3. Observabilidade](#quest-3-observabilidade) | ⬜ Não iniciada | 0 de 4 | - |
 
 **Legenda:** ⬜ Não iniciada · 🚧 Em andamento · 🔎 Em revisão · ✅ Concluída
 
 > [!IMPORTANT]
-> **Próximos passos com o Alexandre:** revisar o [PR #2](https://github.com/megalexandre/springboot-initial-setup/pull/2) e definir o escopo da quest 3.
+> **Próximos passos com o Alexandre:** revisar o [PR #2](https://github.com/megalexandre/springboot-initial-setup/pull/2) e confirmar o escopo proposto para a quest 3.
 
 ---
 
@@ -64,6 +64,19 @@ mvn test
 
 ## Quest 3: Observabilidade
 
-**Objetivo:** a definir com o Alexandre.
+**Objetivo:** aplicar primeiro os fundamentos, para saber se a aplicação está saudável, como ela está se comportando e o que aconteceu quando algo falha.
 
-- [ ] Definir o escopo
+> [!NOTE]
+> Escopo proposto pelo Davi, com base nos itens 2 e 7 do [cronograma](CRONOGRAMA.md). Aguarda a confirmação do Alexandre.
+
+**Fundamentos (esta quest)**
+
+- [ ] **Saúde:** Spring Boot Actuator com `/actuator/health`, incluindo a situação do banco
+- [ ] **Métricas:** `/actuator/metrics` com as métricas padrão do Micrometer (requisições, memória e conexões com o banco)
+- [ ] **Métrica própria:** contador de pessoas cadastradas
+- [ ] **Logs estruturados:** saída em JSON com o suporte nativo do Spring Boot
+
+**Depois dos fundamentos (fora desta quest)**
+
+- Tracing das requisições
+- Prometheus e Grafana para coletar e visualizar as métricas
